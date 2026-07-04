@@ -17,12 +17,20 @@ export const metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  icons: {
+    icon: [
+      { url: "/logo/favicon.ico" },
+      { url: "/logo/icon1.png", type: "image/png" },
+      { url: "/logo/icon0.svg", type: "image/svg+xml" },
+    ],
+    apple: "/logo/apple-icon.png",
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={poppins.className}>
+      <body className={poppins.className} suppressHydrationWarning>
         <main>
           <Sidebar />
           <div className="main-content">

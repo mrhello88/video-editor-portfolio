@@ -9,10 +9,15 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.0",
+    "@supabase/supabase-js": "^2.110.0",
+    "cloudinary": "^2.10.0",
     "next": "^15.1.0",
+    "next-cloudinary": "^6.17.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-icons": "^5.4.0"
+    "react-icons": "^5.4.0",
+    "resend": "^6.17.1"
   },
   "devDependencies": {
     "eslint": "^9.17.0",

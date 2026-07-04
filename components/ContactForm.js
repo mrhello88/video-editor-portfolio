@@ -9,6 +9,8 @@ export default function ContactForm() {
     email: "",
     message: "",
   });
+  const [status, setStatus] = useState("idle");
+  const [feedback, setFeedback] = useState("");
 
   const isValid =
     formData.fullname.trim() !== "" &&
@@ -19,10 +21,40 @@ export default function ContactForm() {
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (status !== "idle") {
+      setStatus("idle");
+      setFeedback("");
+    }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+
+    if (!isValid || status === "loading") return;
+
+    setStatus("loading");
+    setFeedback("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to send message.");
+      }
+
+      setStatus("success");
+      setFeedback(data.message || "Your message has been sent successfully.");
+      setFormData({ fullname: "", email: "", message: "" });
+    } catch (error) {
+      setStatus("error");
+      setFeedback(error.message || "Something went wrong. Please try again.");
+    }
   };
 
   return (
@@ -61,9 +93,21 @@ export default function ContactForm() {
           onChange={handleChange}
         />
 
-        <button className="form-btn" type="submit" disabled={!isValid}>
+        {feedback && (
+          <p
+            className={`form-feedback ${status === "error" ? "form-feedback-error" : "form-feedback-success"}`}
+          >
+            {feedback}
+          </p>
+        )}
+
+        <button
+          className="form-btn"
+          type="submit"
+          disabled={!isValid || status === "loading"}
+        >
           <IoPaperPlane />
-          <span>Send Message</span>
+          <span>{status === "loading" ? "Sending..." : "Send Message"}</span>
         </button>
       </form>
     </section>

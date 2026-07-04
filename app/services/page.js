@@ -36,7 +36,7 @@ export default function ServicesPage() {
   return (
     <article className="resume active">
       <header>
-        <h2 className="h2 article-title">Services</h2>
+        <h2 className="h2 article-title">Our Services</h2>
       </header>
 
       <Timeline
