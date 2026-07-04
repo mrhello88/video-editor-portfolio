@@ -27,7 +27,7 @@ export default function ContactForm() {
 
   return (
     <section className="contact-form">
-      <h3 className="h3 form-title">Contact Form</h3>
+      <h3 className="h3 form-title">Start a project</h3>
 
       <form action="#" className="form" onSubmit={handleSubmit}>
         <div className="input-wrapper">
@@ -55,7 +55,7 @@ export default function ContactForm() {
         <textarea
           name="message"
           className="form-input"
-          placeholder="Your Message"
+          placeholder="Tell us about your project"
           required
           value={formData.message}
           onChange={handleChange}

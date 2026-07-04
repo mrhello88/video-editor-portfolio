@@ -1,7 +1,8 @@
 import ContactForm from "@/components/ContactForm";
+import { site } from "@/lib/content";
 
 export const metadata = {
-  title: "Contact | vCard - Personal Portfolio",
+  title: "Contact",
 };
 
 export default function ContactPage() {
@@ -11,16 +12,23 @@ export default function ContactPage() {
         <h2 className="h2 article-title">Contact</h2>
       </header>
 
-      <section className="mapbox">
-        <figure>
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d199666.5651251294!2d-121.58334177520186!3d38.56165006739519!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x809ac672b28397f9%3A0x921f6aaa74197fdb!2sSacramento%2C%20CA%2C%20USA!5e0!3m2!1sen!2sbd!4v1647608789441!5m2!1sen!2sbd"
-            width="400"
-            height="300"
-            loading="lazy"
-            title="Location map"
-          />
-        </figure>
+      <section className="about-text" style={{ marginBottom: "30px" }}>
+        <p>
+          Ready to launch a new channel, scale your brand, or create impactful
+          digital content? {site.name} is your trusted creative partner for
+          exceptional visual storytelling.
+        </p>
+        <p>
+          Reach out at{" "}
+          <a
+            href={`mailto:${site.email}`}
+            style={{ color: "var(--orange-yellow-crayola)" }}
+          >
+            {site.email}
+          </a>{" "}
+          or send a message below. We work with creators, brands, and businesses{" "}
+          {site.location.toLowerCase()}.
+        </p>
       </section>
 
       <ContactForm />

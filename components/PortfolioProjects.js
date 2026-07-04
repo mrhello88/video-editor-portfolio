@@ -2,66 +2,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { IoChevronDown, IoEyeOutline } from "react-icons/io5";
-
-const categories = ["All", "Web design", "Applications", "Web development"];
-
-const projects = [
-  {
-    title: "Finance",
-    category: "web development",
-    image: "/assets/images/project-1.jpg",
-    alt: "finance",
-  },
-  {
-    title: "Orizon",
-    category: "web development",
-    image: "/assets/images/project-2.png",
-    alt: "orizon",
-  },
-  {
-    title: "Fundo",
-    category: "web design",
-    image: "/assets/images/project-3.jpg",
-    alt: "fundo",
-  },
-  {
-    title: "Brawlhalla",
-    category: "applications",
-    image: "/assets/images/project-4.png",
-    alt: "brawlhalla",
-  },
-  {
-    title: "DSM.",
-    category: "web design",
-    image: "/assets/images/project-5.png",
-    alt: "dsm.",
-  },
-  {
-    title: "MetaSpark",
-    category: "web design",
-    image: "/assets/images/project-6.png",
-    alt: "metaspark",
-  },
-  {
-    title: "Summary",
-    category: "web development",
-    image: "/assets/images/project-7.png",
-    alt: "summary",
-  },
-  {
-    title: "Task Manager",
-    category: "applications",
-    image: "/assets/images/project-8.jpg",
-    alt: "task manager",
-  },
-  {
-    title: "Arrival",
-    category: "web development",
-    image: "/assets/images/project-9.png",
-    alt: "arrival",
-  },
-];
+import {
+  formatCategory,
+  portfolioCategories,
+  projects,
+} from "@/lib/content";
 
 export default function PortfolioProjects() {
   const [selected, setSelected] = useState("All");
@@ -75,7 +22,7 @@ export default function PortfolioProjects() {
   return (
     <section className="projects">
       <ul className="filter-list">
-        {categories.map((category) => (
+        {portfolioCategories.map((category) => (
           <li className="filter-item" key={category}>
             <button
               type="button"
@@ -101,7 +48,7 @@ export default function PortfolioProjects() {
         </button>
 
         <ul className="select-list">
-          {categories.map((category) => (
+          {portfolioCategories.map((category) => (
             <li className="select-item" key={category}>
               <button type="button" onClick={() => applyFilter(category)}>
                 {category}
@@ -120,9 +67,9 @@ export default function PortfolioProjects() {
           return (
             <li
               className={`project-item ${isActive ? "active" : ""}`}
-              key={project.title}
+              key={project.slug}
             >
-              <a href="#">
+              <Link href={`/portfolio/${project.slug}`}>
                 <figure className="project-img">
                   <div className="project-item-icon-box">
                     <IoEyeOutline />
@@ -137,12 +84,9 @@ export default function PortfolioProjects() {
                 </figure>
                 <h3 className="project-title">{project.title}</h3>
                 <p className="project-category">
-                  {project.category
-                    .split(" ")
-                    .map((word) => word[0].toUpperCase() + word.slice(1))
-                    .join(" ")}
+                  {formatCategory(project.category)}
                 </p>
-              </a>
+              </Link>
             </li>
           );
         })}

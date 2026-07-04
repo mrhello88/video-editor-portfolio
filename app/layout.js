@@ -1,6 +1,7 @@
 import { Poppins } from "next/font/google";
 import Sidebar from "@/components/Sidebar";
 import Navbar from "@/components/Navbar";
+import { site } from "@/lib/content";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -11,9 +12,11 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: "vCard - Personal Portfolio",
-  description:
-    "Fully responsive personal portfolio website built with Next.js",
+  title: {
+    default: `${site.name} | Creative Agency`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
 };
 
 export default function RootLayout({ children }) {

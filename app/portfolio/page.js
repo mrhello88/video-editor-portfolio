@@ -1,7 +1,7 @@
 import PortfolioProjects from "@/components/PortfolioProjects";
 
 export const metadata = {
-  title: "Portfolio | vCard - Personal Portfolio",
+  title: "Portfolio",
 };
 
 export default function PortfolioPage() {

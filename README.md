@@ -1,15 +1,6 @@
-# vCard - Personal Portfolio (Next.js)
+# VisionaryEdits
 
-Fully responsive personal portfolio website, migrated from the original HTML/CSS/JS template to **Next.js** (App Router).
-
-## Features
-
-- App Router pages: About, Resume, Portfolio, Blog, Contact
-- Shared sidebar + navbar layout
-- Portfolio category filter
-- Testimonials modal
-- Contact form validation
-- Original dark theme styles preserved
+Next.js portfolio website for **VisionaryEdits** — a full-service creative agency specializing in premium video production, content creation, graphic design, and AI-powered digital solutions.
 
 ## Getting started
 
@@ -33,6 +24,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ```
 app/                 # Routes and global styles
 components/          # Sidebar, Navbar, interactive sections
+lib/content.js       # VisionaryEdits site content
 public/assets/       # Images and static assets
 ```
 

@@ -5,13 +5,14 @@ import Image from "next/image";
 import {
   IoChevronDown,
   IoMailOutline,
-  IoPhonePortraitOutline,
-  IoCalendarOutline,
-  IoLocationOutline,
-  IoLogoFacebook,
-  IoLogoTwitter,
+  IoGlobeOutline,
+  IoVideocamOutline,
+  IoLogoYoutube,
   IoLogoInstagram,
+  IoLogoTiktok,
+  IoLogoFacebook,
 } from "react-icons/io5";
+import { site } from "@/lib/content";
 
 export default function Sidebar() {
   const [active, setActive] = useState(false);
@@ -21,18 +22,19 @@ export default function Sidebar() {
       <div className="sidebar-info">
         <figure className="avatar-box">
           <Image
-            src="/assets/images/my-avatar.png"
-            alt="Richard hanrick"
+            src={site.profileImage}
+            alt={site.name}
             width={80}
             height={80}
+            priority
           />
         </figure>
 
         <div className="info-content">
-          <h1 className="name" title="Richard hanrick">
-            Richard hanrick
+          <h1 className="name" title={site.name}>
+            {site.name}
           </h1>
-          <p className="title">Web developer</p>
+          <p className="title">{site.title}</p>
         </div>
 
         <button
@@ -55,41 +57,29 @@ export default function Sidebar() {
             </div>
             <div className="contact-info">
               <p className="contact-title">Email</p>
-              <a href="mailto:richard@example.com" className="contact-link">
-                richard@example.com
+              <a href={`mailto:${site.email}`} className="contact-link">
+                {site.email}
               </a>
             </div>
           </li>
 
           <li className="contact-item">
             <div className="icon-box">
-              <IoPhonePortraitOutline />
+              <IoVideocamOutline />
             </div>
             <div className="contact-info">
-              <p className="contact-title">Phone</p>
-              <a href="tel:+12133522795" className="contact-link">
-                +1 (213) 352-2795
-              </a>
+              <p className="contact-title">Focus</p>
+              <span className="contact-link">Video & Digital Content</span>
             </div>
           </li>
 
           <li className="contact-item">
             <div className="icon-box">
-              <IoCalendarOutline />
-            </div>
-            <div className="contact-info">
-              <p className="contact-title">Birthday</p>
-              <time dateTime="1982-06-23">June 23, 1982</time>
-            </div>
-          </li>
-
-          <li className="contact-item">
-            <div className="icon-box">
-              <IoLocationOutline />
+              <IoGlobeOutline />
             </div>
             <div className="contact-info">
               <p className="contact-title">Location</p>
-              <address>Sacramento, California, USA</address>
+              <address>{site.location}</address>
             </div>
           </li>
         </ul>
@@ -98,18 +88,23 @@ export default function Sidebar() {
 
         <ul className="social-list">
           <li className="social-item">
-            <a href="#" className="social-link" aria-label="Facebook">
-              <IoLogoFacebook />
-            </a>
-          </li>
-          <li className="social-item">
-            <a href="#" className="social-link" aria-label="Twitter">
-              <IoLogoTwitter />
+            <a href="#" className="social-link" aria-label="YouTube">
+              <IoLogoYoutube />
             </a>
           </li>
           <li className="social-item">
             <a href="#" className="social-link" aria-label="Instagram">
               <IoLogoInstagram />
+            </a>
+          </li>
+          <li className="social-item">
+            <a href="#" className="social-link" aria-label="TikTok">
+              <IoLogoTiktok />
+            </a>
+          </li>
+          <li className="social-item">
+            <a href="#" className="social-link" aria-label="Facebook">
+              <IoLogoFacebook />
             </a>
           </li>
         </ul>
