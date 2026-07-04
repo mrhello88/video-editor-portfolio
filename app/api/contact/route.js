@@ -32,6 +32,8 @@ export async function POST(request) {
     }
 
     let savedId = null;
+    let dbError = null;
+    let emailError = null;
 
     if (isSupabaseAdminConfigured()) {
       const supabase = createAdminClient();
@@ -44,32 +46,50 @@ export async function POST(request) {
 
       if (error) {
         console.error("Supabase contact insert error:", error);
-        return NextResponse.json(
-          { error: "Failed to save your message. Please try again." },
-          { status: 500 }
-        );
+        dbError = error;
+      } else {
+        savedId = data.id;
       }
-
-      savedId = data.id;
     }
 
     if (isResendConfigured()) {
       try {
         await sendContactEmail({ fullname, email, message });
-      } catch (emailError) {
-        console.error("Resend email error:", emailError);
-        return NextResponse.json(
-          { error: "Failed to send your message. Please try again." },
-          { status: 500 }
-        );
+      } catch (err) {
+        console.error("Resend email error:", err);
+        emailError = err;
       }
     }
 
-    return NextResponse.json({
-      success: true,
-      id: savedId,
-      message: "Your message has been sent successfully.",
-    });
+    const savedToDb = Boolean(savedId);
+    const sentEmail = isResendConfigured() && !emailError;
+
+    if (savedToDb || sentEmail) {
+      return NextResponse.json({
+        success: true,
+        id: savedId,
+        message: "Your message has been sent successfully.",
+      });
+    }
+
+    if (dbError && !isResendConfigured()) {
+      return NextResponse.json(
+        { error: "Failed to save your message. Please try again." },
+        { status: 500 }
+      );
+    }
+
+    if (emailError && !isSupabaseAdminConfigured()) {
+      return NextResponse.json(
+        { error: "Failed to send your message. Please try again." },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json(
+      { error: "Failed to send your message. Please try again." },
+      { status: 500 }
+    );
   } catch (error) {
     console.error("Contact API error:", error);
     return NextResponse.json(
