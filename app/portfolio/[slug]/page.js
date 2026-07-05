@@ -56,13 +56,20 @@ export default async function ProjectDetailPage({ params }) {
       </header>
 
       <figure className="project-detail-banner">
-        <Image
-          src={project.image}
-          alt={project.alt}
-          width={1200}
-          height={675}
-          priority
-        />
+        {project.videoSrc ? (
+          <video controls playsInline poster={project.image}>
+            <source src={project.videoSrc} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        ) : (
+          <Image
+            src={project.image}
+            alt={project.alt}
+            width={1200}
+            height={675}
+            priority
+          />
+        )}
       </figure>
 
       <section className="project-detail-summary content-card">
